@@ -1,0 +1,5 @@
+Explain the difference between justify-items and justify-self using code examples?
+
+Ans- justify-items and justify-self are CSS properties used in Grid Layout to control the alignment of grid items along the inline (horizontal) axis. The key difference lies in their scope:
+justify-items: This property is applied to the grid container and sets the default horizontal alignment for all direct grid items within that container. It defines how items are positioned within their respective grid cells along the inline axis.
+justify-self: This property is applied to an individual grid item and overrides the justify-items value for that specific item. It allows for fine-grained control over the horizontal alignment of a single item within its grid cell.

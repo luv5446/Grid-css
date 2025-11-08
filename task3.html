@@ -1,0 +1,75 @@
+Q1 Explain the use of grid-auto-row and grid-auto-column using code examples.
+
+Ans. The CSS properties grid-auto-rows and grid-auto-columns are used in CSS Grid Layout to define the size of 
+implicit grid tracks (rows and columns). Implicit tracks are created automatically when grid items are placed outside 
+the bounds of the explicit grid defined by grid-template-rows 
+and grid-template-columns.
+1. grid-auto-rows
+This property sets the size of any implicitly created grid rows.
+Example:
+Code
+
+<div class="grid-container">
+  <div class="grid-item">1</div>
+  <div class="grid-item">2</div>
+  <div class="grid-item">3</div>
+  <div class="grid-item item-row-3">4</div>
+</div>
+
+Css-
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 100px 100px; /* Explicitly defines 2 columns */
+  grid-auto-rows: 50px; /* Sets implicit row height to 50px */
+  gap: 10px;
+  border: 1px solid black;
+  padding: 10px;
+}
+
+.grid-item {
+  background-color: lightblue;
+  border: 1px solid blue;
+  padding: 5px;
+}
+
+.item-row-3 {
+  grid-row: 3; /* Places this item in the 3rd row, creating an implicit row */
+}
+In this example, grid-template-columns defines two explicit columns. Items 1 and 2 will occupy 
+the first row, and item 3 will wrap to the second row. Item 4 is explicitly placed in grid-row: 3,
+ which is outside the explicitly defined rows. This creates an implicit third row, and its height will be 50px as specified by grid-auto-rows.
+2. grid-auto-columns
+This property sets the size of any implicitly created grid columns.
+Example:
+Code
+
+<div class="grid-container">
+  <div class="grid-item">1</div>
+  <div class="grid-item">2</div>
+  <div class="grid-item item-col-4">3</div>
+</div>
+
+  Css
+
+.grid-container {
+  display: grid;
+  grid-template-rows: 100px; /* Explicitly defines 1 row */
+  grid-auto-columns: 70px; /* Sets implicit column width to 70px */
+  gap: 10px;
+  border: 1px solid black;
+  padding: 10px;
+}
+
+.grid-item {
+  background-color: lightcoral;
+  border: 1px solid red;
+  padding: 5px;
+}
+
+.item-col-4 {
+  grid-column: 4; /* Places this item in the 4th column, creating implicit columns */
+}
+Here, grid-template-rows defines one explicit row. Items 1 and 2 will occupy the first and second columns of this row.
+ Item 3 is explicitly placed in grid-column: 4, which creates implicit columns (the 3rd and 4th columns) to
+  accommodate it. The width of these implicit columns will be 70px as defined by grid-auto-columns.
